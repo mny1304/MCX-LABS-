@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark only" />
+  <meta name="google" content="notranslate" />
+  <title>MCX LABS // AI Arena & R&D Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="labs-bg"></canvas>
+
+  <!-- نوار فرمان بالا -->
+  <header class="top-bar glass">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <span class="logo-text notranslate">MCX <span class="badge">LABS v1.0</span></span>
+    </div>
+
+    <div class="controls">
+      <button id="lang-toggle" class="icon-btn" title="Switch Language">
+        <span id="lang-label">FA</span>
+      </button>
+      <button id="eco-toggle" class="icon-btn grid-btn" title="MCX Ecosystem">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/>
+          <circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/>
+          <circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- منوی ۹ نقطه‌ای اکوسیستم -->
+  <div id="eco-menu" class="eco-dropdown glass hidden">
+    <div class="eco-header" data-i18n="eco_title">MCX QUAD-CORE ECOSYSTEM</div>
+    <div class="eco-list">
+      <a href="https://mcx-core.pages.dev" class="eco-item">
+        <div class="eco-info">
+          <strong class="notranslate">MCX CORE</strong>
+          <span data-i18n="eco_core_desc">Identity & Live Telemetry</span>
+        </div>
+        <span class="status online">ONLINE</span>
+      </a>
+      <a href="https://mcx-vortex.pages.dev" class="eco-item">
+        <div class="eco-info">
+          <strong class="notranslate">MCX VORTEX</strong>
+          <span data-i18n="eco_vortex_desc">Interactive & Generative Playground</span>
+        </div>
+        <span class="status online">ONLINE</span>
+      </a>
+      <a href="#" class="eco-item active">
+        <div class="eco-info">
+          <strong class="notranslate">MCX LABS</strong>
+          <span data-i18n="eco_labs_desc">Model Arena & Tech Radar</span>
+        </div>
+        <span class="status online">ONLINE</span>
+      </a>
+      <div class="eco-item">
+        <div class="eco-info">
+          <strong class="notranslate">MCX OMNI-HUB</strong>
+          <span data-i18n="eco_hub_desc">Infinite AI Models & Social PWA</span>
+        </div>
+        <span class="status building">NEXT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- تب‌های ناوبری سریع آزمایشگاه -->
+  <nav class="labs-tabs glass">
+    <button class="tab-btn active" data-target="sec-arena" data-i18n="tab_arena">⚔️ MODEL ARENA</button>
+    <button class="tab-btn" data-target="sec-vision" data-i18n="tab_vision">🎨 VISION LAB</button>
+    <button class="tab-btn" data-target="sec-sandbox" data-i18n="tab_sandbox">💻 CODE SANDBOX</button>
+    <button class="tab-btn" data-target="sec-radar" data-i18n="tab_radar">📡 RADAR & BENCHMARKS</button>
+  </nav>
+
+  <main class="container">
+    <!-- ۱. آرنای نبرد زنده مدل‌های هوش مصنوعی -->
+    <section id="sec-arena" class="card glass lab-section">
+      <div class="card-header">
+        <span class="card-title" data-i18n="arena_title">LIVE NEURAL MODEL ARENA // ZERO-TOKEN</span>
+        <span class="freq-tag" id="arena-score">A: 0 | B: 0</span>
+      </div>
+
+      <div class="model-selectors">
+        <div class="select-box">
+          <label data-i18n="lbl_model_a">MODEL A (BLUE NODE)</label>
+          <select id="select-model-a">
+            <option value="openai">OpenAI GPT-4o Mini</option>
+            <option value="mistral">Mistral Large</option>
+            <option value="llama">Meta Llama 3.3</option>
+            <option value="deepseek">DeepSeek R1 / V3</option>
+            <option value="qwen">Qwen 2.5 Coder</option>
+          </select>
+        </div>
+        <div class="select-box">
+          <label data-i18n="lbl_model_b">MODEL B (PURPLE NODE)</label>
+          <select id="select-model-b">
+            <option value="deepseek" selected>DeepSeek R1 / V3</option>
+            <option value="openai">OpenAI GPT-4o Mini</option>
+            <option value="mistral">Mistral Large</option>
+            <option value="llama">Meta Llama 3.3</option>
+            <option value="qwen">Qwen 2.5 Coder</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="prompt-presets">
+        <button class="preset-chip" data-preset="code" data-i18n="preset_code">⚡ Write a Neon CSS Button</button>
+        <button class="preset-chip" data-preset="logic" data-i18n="preset_logic">🧠 Quantum Computing in 3 Lines</button>
+        <button class="preset-chip" data-preset="story" data-i18n="preset_story">🌌 Cyberpunk City Intro</button>
+      </div>
+
+      <textarea id="arena-prompt" rows="3" data-i18n-placeholder="arena_placeholder" placeholder="Enter a prompt to test both AI models simultaneously..."></textarea>
+
+      <button id="run-arena-btn" class="primary-btn full-btn" data-i18n="btn_battle">⚔️ LAUNCH DUAL-MODEL BATTLE</button>
+
+      <div class="arena-grid">
+        <!-- پنل مدل A -->
+        <div class="arena-pane pane-a">
+          <div class="pane-head">
+            <span id="title-node-a" class="notranslate">NODE A // OPENAI</span>
+            <span id="time-node-a" class="latency-tag">-- s</span>
+          </div>
+          <div id="out-node-a" class="pane-output" data-i18n="waiting_prompt">Awaiting prompt transmission...</div>
+          <div class="pane-foot">
+            <button class="vote-btn" data-vote="A" data-i18n="btn_vote_a">🏆 VOTE A</button>
+            <button class="copy-btn" data-copy="out-node-a" data-i18n="btn_copy">COPY</button>
+          </div>
+        </div>
+
+        <!-- پنل مدل B -->
+        <div class="arena-pane pane-b">
+          <div class="pane-head">
+            <span id="title-node-b" class="notranslate">NODE B // DEEPSEEK</span>
+            <span id="time-node-b" class="latency-tag">-- s</span>
+          </div>
+          <div id="out-node-b" class="pane-output" data-i18n="waiting_prompt">Awaiting prompt transmission...</div>
+          <div class="pane-foot">
+            <button class="vote-btn" data-vote="B" data-i18n="btn_vote_b">🏆 VOTE B</button>
+            <button class="copy-btn" data-copy="out-node-b" data-i18n="btn_copy">COPY</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ۲. آزمایشگاه تولید تصویر لحظه‌ای -->
+    <section id="sec-vision" class="card glass lab-section hidden">
+      <div class="card-header">
+        <span class="card-title" data-i18n="vision_title">VISION SYNTHESIS LAB // UNLIMITED</span>
+        <span class="freq-tag notranslate">FLUX / TURBO</span>
+      </div>
+
+      <div class="vision-controls">
+        <input type="text" id="vision-prompt" data-i18n-placeholder="vision_placeholder" placeholder="Describe a futuristic scene (e.g. Cyberpunk Persian palace in neon rain)..." />
+        <select id="vision-model">
+          <option value="flux">Flux Realism</option>
+          <option value="turbo">Turbo Speed</option>
+        </select>
+        <button id="gen-image-btn" class="primary-btn" data-i18n="btn_synthesize">✨ SYNTHESIZE</button>
+      </div>
+
+      <div class="vision-stage">
+        <div id="vision-loader" class="vision-status" data-i18n="vision_ready">READY FOR VISUAL SYNTHESIS</div>
+        <img id="vision-result" class="hidden" alt="Generated AI Visual" />
+      </div>
+    </section>
+
+    <!-- ۳. سندباکس اجرای زنده کد -->
+    <section id="sec-sandbox" class="card glass lab-section hidden">
+      <div class="card-header">
+        <span class="card-title" data-i18n="sandbox_title">LIVE HTML / CSS / JS SANDBOX</span>
+        <div class="sandbox-btns">
+          <button id="load-demo-btn" class="secondary-btn" data-i18n="btn_demo">LOAD DEMO</button>
+          <button id="run-code-btn" class="primary-btn" data-i18n="btn_run">▶ RUN LIVE</button>
+        </div>
+      </div>
+
+      <textarea id="code-editor" class="code-area" rows="8" spellcheck="false"></textarea>
+      <div class="preview-label" data-i18n="lbl_preview">LIVE RENDER OUTPUT:</div>
+      <iframe id="code-preview" class="preview-frame" sandbox="allow-scripts"></iframe>
+    </section>
+
+    <!-- ۴. رادار اخبار و جدول بنچمارک مدل‌ها -->
+    <section id="sec-radar" class="card glass lab-section hidden">
+      <div class="card-header">
+        <span class="card-title" data-i18n="bench_title">NEURAL BENCHMARK MATRIX (2026)</span>
+        <span class="freq-tag" data-i18n="bench_sub">VERIFIED OPEN & EDGE NODES</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_model">MODEL</th>
+              <th data-i18n="th_specialty">SPECIALTY</th>
+              <th data-i18n="th_speed">LATENCY</th>
+              <th data-i18n="th_access">MCX ACCESS</th>
+            </tr>
+          </thead>
+          <tbody id="benchmark-body">
+            <!-- توسط labs.js پر می‌شود -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="radar-divider"></div>
+
+      <div class="card-header">
+        <span class="card-title" data-i18n="radar_title">GLOBAL AI TECH RADAR // LIVE FEED</span>
+        <span class="freq-tag">R&D INTEL</span>
+      </div>
+      <div id="radar-feed" class="radar-feed">
+        <!-- توسط labs.js پر می‌شود -->
+      </div>
+    </section>
+  </main>
+
+  <script src="lang.js"></script>
+  <script src="labs.js"></script>
+</body>
+</html>
